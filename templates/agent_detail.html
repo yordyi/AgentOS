@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}AgentOS - {{ agent.name }}{% endblock %}
+{% block page_title %}Agent Detail{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    <div>
+        <h2>{{ agent.name }} <span class="badge badge-{{ agent.status }}">{{ agent.status }}</span></h2>
+        <p style="color: var(--text-secondary); margin-top: 4px;">{{ agent.description }}</p>
+    </div>
+    <div class="btn-group">
+        {% if agent.status != 'running' %}
+        <form action="{{ url_for('agent_start', agent_id=agent.id) }}" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-success">Start</button>
+        </form>
+        {% endif %}
+        {% if agent.status == 'running' %}
+        <form action="{{ url_for('agent_stop', agent_id=agent.id) }}" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-warning">Stop</button>
+        </form>
+        {% endif %}
+        <form action="{{ url_for('agent_delete', agent_id=agent.id) }}" method="POST" style="display:inline;" onsubmit="return confirmDelete()">
+            <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+        <a href="{{ url_for('agent_list') }}" class="btn btn-outline">Back to List</a>
+    </div>
+</div>
+
+<div class="detail-grid">
+    <div class="detail-card">
+        <h3>Performance</h3>
+        <div class="detail-item">
+            <div class="label">Tasks Completed</div>
+            <div class="value" style="color: var(--status-running);">{{ agent.tasks_completed }}</div>
+        </div>
+        <div class="detail-item">
+            <div class="label">Tasks Failed</div>
+            <div class="value" style="color: var(--status-error);">{{ agent.tasks_failed }}</div>
+        </div>
+        <div class="detail-item">
+            <div class="label">Success Rate</div>
+            <div class="value">{{ success_rate }}%</div>
+        </div>
+    </div>
+
+    <div class="detail-card">
+        <h3>Info</h3>
+        <div class="detail-item">
+            <div class="label">Agent ID</div>
+            <div class="value" style="font-family: monospace; font-size: 13px;">{{ agent.id }}</div>
+        </div>
+        <div class="detail-item">
+            <div class="label">Model</div>
+            <div class="value">{{ agent.model }}</div>
+        </div>
+        <div class="detail-item">
+            <div class="label">Created</div>
+            <div class="value">{{ agent.created_at[:10] }}</div>
+        </div>
+        <div class="detail-item">
+            <div class="label">Last Active</div>
+            <div class="value">{{ agent.last_active[:10] }}</div>
+        </div>
+    </div>
+
+    <div class="detail-card">
+        <h3>Configuration</h3>
+        <div class="detail-item">
+            <div class="label">Max Tokens</div>
+            <div class="value">{{ agent.config.max_tokens }}</div>
+        </div>
+        <div class="detail-item">
+            <div class="label">Temperature</div>
+            <div class="value">{{ agent.config.temperature }}</div>
+        </div>
+        <div class="detail-item">
+            <div class="label">Tools</div>
+            <div class="tools-list">
+                {% for tool in agent.config.tools %}
+                <span class="tool-tag">{{ tool }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

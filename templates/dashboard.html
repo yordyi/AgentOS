@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}AgentOS - Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label"><span class="stat-dot dot-total"></span> Total Agents</div>
+        <div class="stat-value">{{ stats.total }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label"><span class="stat-dot dot-running"></span> Running</div>
+        <div class="stat-value">{{ stats.running }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label"><span class="stat-dot dot-idle"></span> Idle</div>
+        <div class="stat-value">{{ stats.idle }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label"><span class="stat-dot dot-error"></span> Errors</div>
+        <div class="stat-value">{{ stats.error }}</div>
+    </div>
+</div>
+
+<div class="stats-grid" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));">
+    <div class="stat-card">
+        <div class="stat-label">Tasks Completed</div>
+        <div class="stat-value" style="color: var(--status-running);">{{ stats.tasks_completed }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Tasks Failed</div>
+        <div class="stat-value" style="color: var(--status-error);">{{ stats.tasks_failed }}</div>
+    </div>
+</div>
+
+<div class="section">
+    <h2 class="section-title">Recent Activity</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Agent</th>
+                    <th>Status</th>
+                    <th>Model</th>
+                    <th>Last Active</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for agent in recent %}
+                <tr>
+                    <td><a href="{{ url_for('agent_detail', agent_id=agent.id) }}" class="table-link">{{ agent.name }}</a></td>
+                    <td><span class="badge badge-{{ agent.status }}">{{ agent.status }}</span></td>
+                    <td>{{ agent.model }}</td>
+                    <td>{{ agent.last_active[:10] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="btn-group">
+    <a href="{{ url_for('agent_create_form') }}" class="btn btn-primary">+ Create Agent</a>
+    <a href="{{ url_for('agent_list') }}" class="btn btn-outline">View All Agents</a>
+</div>
+{% endblock %}

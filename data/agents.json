@@ -1,0 +1,82 @@
+[
+  {
+    "id": "agent-001",
+    "name": "Research Assistant",
+    "description": "Searches and summarizes technical papers and documentation",
+    "status": "running",
+    "model": "claude-sonnet-4-20250514",
+    "created_at": "2026-03-15T10:30:00Z",
+    "last_active": "2026-03-31T14:22:00Z",
+    "tasks_completed": 142,
+    "tasks_failed": 3,
+    "config": {
+      "max_tokens": 4096,
+      "temperature": 0.7,
+      "tools": ["web_search", "file_read"]
+    }
+  },
+  {
+    "id": "agent-002",
+    "name": "Code Reviewer",
+    "description": "Automatically reviews pull requests and suggests improvements",
+    "status": "running",
+    "model": "claude-opus-4-20250514",
+    "created_at": "2026-03-10T08:00:00Z",
+    "last_active": "2026-03-31T13:45:00Z",
+    "tasks_completed": 87,
+    "tasks_failed": 1,
+    "config": {
+      "max_tokens": 8192,
+      "temperature": 0.3,
+      "tools": ["file_read", "file_write", "bash"]
+    }
+  },
+  {
+    "id": "agent-003",
+    "name": "Data Pipeline Monitor",
+    "description": "Monitors ETL pipelines and alerts on failures",
+    "status": "idle",
+    "model": "claude-haiku-4-5-20251001",
+    "created_at": "2026-03-20T16:00:00Z",
+    "last_active": "2026-03-30T22:10:00Z",
+    "tasks_completed": 320,
+    "tasks_failed": 12,
+    "config": {
+      "max_tokens": 2048,
+      "temperature": 0.2,
+      "tools": ["web_search", "bash"]
+    }
+  },
+  {
+    "id": "agent-004",
+    "name": "Customer Support Bot",
+    "description": "Handles tier-1 customer support tickets automatically",
+    "status": "error",
+    "model": "claude-sonnet-4-20250514",
+    "created_at": "2026-03-01T09:00:00Z",
+    "last_active": "2026-03-29T11:30:00Z",
+    "tasks_completed": 1053,
+    "tasks_failed": 47,
+    "config": {
+      "max_tokens": 4096,
+      "temperature": 0.5,
+      "tools": ["web_search", "file_read"]
+    }
+  },
+  {
+    "id": "agent-005",
+    "name": "Security Scanner",
+    "description": "Scans repositories for vulnerabilities and secret leaks",
+    "status": "stopped",
+    "model": "claude-opus-4-20250514",
+    "created_at": "2026-03-25T12:00:00Z",
+    "last_active": "2026-03-28T18:00:00Z",
+    "tasks_completed": 28,
+    "tasks_failed": 0,
+    "config": {
+      "max_tokens": 8192,
+      "temperature": 0.1,
+      "tools": ["file_read", "bash", "web_search"]
+    }
+  }
+]

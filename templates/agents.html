@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}AgentOS - Agents{% endblock %}
+{% block page_title %}Agents{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+    <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All ({{ agents|length }})</button>
+        <button class="filter-btn" data-filter="running">Running</button>
+        <button class="filter-btn" data-filter="idle">Idle</button>
+        <button class="filter-btn" data-filter="stopped">Stopped</button>
+        <button class="filter-btn" data-filter="error">Error</button>
+    </div>
+    <a href="{{ url_for('agent_create_form') }}" class="btn btn-primary">+ Create Agent</a>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Model</th>
+                <th>Tasks Done</th>
+                <th>Failed</th>
+                <th>Last Active</th>
+            </tr>
+        </thead>
+        <tbody id="agentTableBody">
+            {% for agent in agents %}
+            <tr data-status="{{ agent.status }}">
+                <td>
+                    <a href="{{ url_for('agent_detail', agent_id=agent.id) }}" class="table-link">{{ agent.name }}</a>
+                    <div style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">{{ agent.description[:60] }}</div>
+                </td>
+                <td><span class="badge badge-{{ agent.status }}">{{ agent.status }}</span></td>
+                <td style="font-size: 13px;">{{ agent.model }}</td>
+                <td>{{ agent.tasks_completed }}</td>
+                <td>{{ agent.tasks_failed }}</td>
+                <td>{{ agent.last_active[:10] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -10,11 +10,21 @@ AgentOS is an agent operating system project. The repository is currently in its
 
 ```
 AgentOS/
-├── CLAUDE.md          # AI assistant guidance (this file)
-└── .git/              # Git version control
+├── CLAUDE.md              # AI assistant guidance (this file)
+├── app.py                 # Flask application entrypoint
+├── requirements.txt       # Python dependencies
+├── data/
+│   └── agents.json        # Mock agent data store
+├── static/
+│   ├── css/style.css      # All styles
+│   └── js/app.js          # Client-side JavaScript
+└── templates/
+    ├── base.html           # Shared layout
+    ├── dashboard.html      # Dashboard overview
+    ├── agents.html         # Agent list
+    ├── agent_detail.html   # Agent detail view
+    └── agent_create.html   # Create agent form
 ```
-
-As the project grows, the expected structure will evolve. Update this section as new directories and modules are added.
 
 ## Development Workflow
 
@@ -57,12 +67,9 @@ No test framework is configured yet. When one is added, document:
 
 ## Build & Run
 
-No build system is configured yet. When one is added, document:
-
-- How to install dependencies
-- How to build the project
-- How to run locally
-- How to run in production
+- **Install dependencies**: `pip install -r requirements.txt`
+- **Run locally**: `python app.py` (starts Flask dev server on http://localhost:5000)
+- **Production**: Use a WSGI server like gunicorn: `gunicorn app:app`
 
 ## Key Decisions Log
 
@@ -71,6 +78,7 @@ Track important architectural and tooling decisions here as they are made:
 | Date | Decision | Rationale |
 |------|----------|-----------|
 | 2026-01-30 | Repository initialized | Bootstrapping AgentOS project |
+| 2026-03-31 | Flask + Jinja2 web UI | Simple stack, no build step, fast iteration |
 
 ## Updating This File
 
